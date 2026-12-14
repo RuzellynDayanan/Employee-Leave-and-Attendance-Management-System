@@ -1,54 +1,51 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-public class EmployeeManager {
-
-    private List<Employee> employees;
-
-    public EmployeeManager() {
-        this.employees = new ArrayList<>();
-    }
-
-    public boolean addEmployee(Employee employee) {
-        if (findEmployeeById(employee.getEmployeeId()) != null) {
-            return false; 
-        }
-        employees.add(employee);
-        return true;
-    }
-
-    public Employee findEmployeeById(String employeeId) {
-        for (Employee emp : employees) {
-            if (emp.getEmployeeId().equalsIgnoreCase(employeeId)) {
-                return emp;
+   public class EmployeeManager {
+   
+      private List<Employee> employeeList;
+      
+      public EmployeeManager() {
+         this.employeeList = new ArrayList<>();
+      }
+      
+      public boolean addEmployee(Employee e) {
+         if(e == null || e.getEmployeeId() == null || checkDuplicateEmployeeId(e.getEmployeeId())){
+            return false;
+         }else{
+            employeeList.add(e);
+            return true;
+         }
+         
+      }
+      
+      public Employee searchEmployeeById(String id) {
+         for(Employee emp : employeeList) {
+            if(emp.getEmployeeId().equalsIgnoreCase(id)) {
+               return emp;
             }
+         }
+         return null;
+      }
+      
+      public boolean updateEmployee(String id, Employee updatedEmployee) {
+         if(id == null || updatedEmployee == null) {
+            return false;
+         }
+         for(int i = 0; i < employeeList.size(); i++) {
+            if (employeeList.get(i).getEmployeeId().equalsIgnoreCase(id.trim())) {
+                updatedEmployee.setEmployeeId(id.trim());
+                employeeList.set(i, updatedEmployee);
+                return true;
+              }
+          }
+          return false;
         }
-        return null;
-    }
-
-    public boolean updateEmployee(Employee updatedEmployee) {
-        Employee existing = findEmployeeById(updatedEmployee.getEmployeeId());
-        if (existing != null) {
-            existing.setEmployeeName(updatedEmployee.getEmployeeName());
-            existing.setDepartment(updatedEmployee.getDepartment());
-            existing.setPosition(updatedEmployee.getPosition());
-            existing.setTotalLeaveCredits(updatedEmployee.getTotalLeaveCredits());
-            existing.setUsedLeaveCredits(updatedEmployee.getUsedLeaveCredits());
-            return true;
-        }
-        return false;
-    }
-
-    public boolean deleteEmployee(String employeeId) {
-        Employee existing = findEmployeeById(employeeId);
-        if (existing != null) {
-            employees.remove(existing);
-            return true;
-        }
-        return false;
-    }
-
-    public List<Employee> getAllEmployees() {
-        return new ArrayList<>(employees);
-    }
-}
+      
+      public List<Employee> getAllEmployees() {
+         return new ArrayList<>(employeeList);
+      }
+      
+      public boolean checkDuplicateEmployeeId(String id) {
+         return searchEmployeeById(id) != null;
+      }
+ }
