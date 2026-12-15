@@ -1,8 +1,8 @@
 import javax.swing.*;
 
-public class ThirdMemMain extends JFrame {
+public class Main extends JFrame {
 
-    public ThirdMemMain() {
+    public Main() {
 
         setTitle("Employee Leave and Attendance Management System");
         setSize(1000, 650);
@@ -39,7 +39,7 @@ public class ThirdMemMain extends JFrame {
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
-            new ThirdMemMain();
+            new Main();
         });
 
     }
